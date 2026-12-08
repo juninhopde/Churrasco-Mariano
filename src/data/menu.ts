@@ -15,7 +15,7 @@ export const menuCategories: MenuCategory[] = [
     id: 'bovinas',
     title: 'Carnes bovinas',
     note: 'Cortes temperados no dia do evento.',
-    items: ['Contra filé', 'Espeto bovino', 'Ancho', 'Fraldinha', 'Alcatra'],
+    items: ['Contra filé', 'Espeto bovino', 'Ancho', 'Fraldinha', 'Alcatra', 'Picanha bovina (tradicional)', 'Picanha Grill'],
     photo: photos.picanhaNaBrasa,
   },
   {
@@ -27,22 +27,22 @@ export const menuCategories: MenuCategory[] = [
   {
     id: 'frango',
     title: 'Frango',
-    items: ['Filé de coxa', 'Meio da asa', 'Coxinha da asa'],
+    items: ['Filé de coxa', 'Meio da asa', 'Coxinha da asa', 'Espetinho de frango'],
     photo: photos.eventoChurrasqueira,
   },
   {
     id: 'acompanhamentos',
     title: 'Acompanhamentos',
     items: [
-      'Farofa artesanal', 'Arroz', 'Arroz com Bacon e Cenoura', 'Pão de alho',
-      'Queijo coalho', 'Vegetais na brasa', 'Maionese artesanal',
+      'Farofa normal', 'Farofa artesanal (com bacon e linguiça)', 'Arroz',
+      'Pão de alho', 'Queijo coalho', 'Maionese artesanal',
     ],
     photo: photos.eventoBuffet,
   },
   {
     id: 'saladas',
     title: 'Saladas',
-    items: ['Caprese', 'Salada verde', 'Salpicão', 'Salada de batata', 'Rúcula', 'Tomate seco'],
+    items: ['Mix de saladas (folhas, tomate, cebola e pepino)'],
     photo: photos.eventoSaladas,
   },
 ];
