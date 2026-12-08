@@ -8,7 +8,7 @@ export const faqItems: FaqItem[] = [
   {
     question: 'Vocês atendem em quais cidades?',
     answer:
-      'Atendemos Bragança Paulista e região. Para saber se a sua cidade está no raio de atendimento, chame no WhatsApp — se houver custo de deslocamento, ele entra no orçamento antes de você decidir.',
+      'Atendemos Bragança Paulista, Atibaia e Pedra Bela. Se houver custo de deslocamento, ele entra no orçamento antes de você decidir.',
   },
   {
     question: 'Quantas pessoas vocês atendem?',
