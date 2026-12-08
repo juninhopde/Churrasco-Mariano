@@ -201,3 +201,118 @@
     justify-content: center;
   }
 }
+
+
+/* Ombrelle-inspired preview. All animation is progressive enhancement: the
+   initial / unsupported / reduced-motion rendering uses the full photos. */
+.ombrelle-hero-light,
+.ombrelle-shot-glint {
+  display: none;
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ombrelle-hero {
+      view-timeline-name: --ombrelle-hero;
+      view-timeline-axis: block;
+    }
+
+    .ombrelle-hero-photo {
+      animation: omb-photo-depth auto linear both;
+      animation-timeline: --ombrelle-hero;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .ombrelle-hero-light {
+      display: block;
+      background: radial-gradient(ellipse at 77% 42%, rgb(255 168 86 / .24), transparent 50%);
+      animation: omb-light-shift auto linear both;
+      animation-timeline: --ombrelle-hero;
+      animation-range: exit 0% exit 75%;
+    }
+
+    .ombrelle-gallery {
+      background-image: linear-gradient(180deg, #fff 0%, #f8eee1 48%, #fff 100%);
+      background-size: 100% 160%;
+      animation: omb-gallery-light auto linear both;
+      animation-timeline: view(block);
+      animation-range: cover 10% cover 86%;
+    }
+
+    .ombrelle-shot {
+      background: #251814;
+      view-timeline-name: --ombrelle-shot;
+      /* The mobile strip scrolls horizontally. The page is never pinned. */
+      view-timeline-axis: inline;
+    }
+
+    .ombrelle-shot-matte {
+      animation: omb-photo-open auto cubic-bezier(.22, .67, .35, 1) both;
+      animation-timeline: --ombrelle-shot;
+      animation-range: entry 0% entry 92%;
+    }
+
+    .ombrelle-shot-photo {
+      animation: omb-photo-settle auto linear both;
+      animation-timeline: --ombrelle-shot;
+      animation-range: entry 0% entry 100%;
+    }
+
+    .ombrelle-shot-glint {
+      display: block;
+      background: linear-gradient(110deg, transparent 35%, rgb(255 176 98 / .24) 50%, transparent 65%);
+      animation: omb-shot-glint auto linear both;
+      animation-timeline: --ombrelle-shot;
+      animation-range: entry 10% entry 100%;
+    }
+
+    /* Keyboard navigation must never leave the active photo behind a mask. */
+    .ombrelle-shot:focus-visible .ombrelle-shot-matte,
+    .ombrelle-shot:focus-visible .ombrelle-shot-photo {
+      animation: none;
+    }
+
+    .ombrelle-shot:focus-visible .ombrelle-shot-glint {
+      display: none;
+    }
+  }
+
+  @media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+    .ombrelle-shot { view-timeline-axis: block; }
+    .ombrelle-shot:nth-child(even) .ombrelle-shot-matte {
+      animation-range: entry 13% entry 100%;
+    }
+  }
+}
+
+@keyframes omb-photo-depth {
+  from { transform: scale(1.06); }
+  to { transform: translate3d(0, 14%, 0) scale(1.18); }
+}
+
+@keyframes omb-light-shift {
+  from { transform: translate3d(8%, -4%, 0); opacity: .30; }
+  58% { opacity: .80; }
+  to { transform: translate3d(-25%, 14%, 0); opacity: .38; }
+}
+
+@keyframes omb-gallery-light {
+  from { background-position: 50% 0%; }
+  to { background-position: 50% 100%; }
+}
+
+@keyframes omb-photo-open {
+  from { clip-path: inset(0 45%); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes omb-photo-settle {
+  from { transform: scale(1.20) translate3d(0, -4%, 0); }
+  to { transform: scale(1); }
+}
+
+@keyframes omb-shot-glint {
+  from { transform: translateX(58%); opacity: 0; }
+  35% { opacity: .75; }
+  to { transform: translateX(-58%); opacity: 0; }
+}
