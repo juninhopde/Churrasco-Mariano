@@ -62,7 +62,6 @@ npm run typecheck
     │   ├── menu.ts          # cardápio (5 categorias) + os 2 serviços dos cards
     │   ├── faq.ts
     │   ├── gallery.ts       # 5 fotos do evento — 1 grande + 4 pequenas, grade 4×2 sem buracos
-    │   ├── video.ts         # vídeo/GIF do evento (arquivo próprio ou link do Instagram)
     │   ├── images.ts        # fotos (URLs do Unsplash + foto própria)
     │   └── nav.ts
     ├── components/          # peças reutilizáveis
@@ -135,11 +134,7 @@ A cor de apoio dos destaques é `brasa` (`tailwind.config.js`), um laranja da fa
 - **Cardápio** → `src/data/menu.ts` (`menuCategories`)
 - **Cards de serviço (Churrasqueiro / Buffet completo)** → `src/data/menu.ts` (`serviceOptions`)
 - **FAQ** → `src/data/faq.ts`
-- **Vídeo/GIF do evento (seção Galeria)** → duas formas, em `src/data/video.ts`:
-  1. **Arquivo próprio (melhor):** coloque UM arquivo `.mp4`, `.webm`, `.gif` ou `.webp` em `src/assets/evento/` e rode o build. Aparece direto no site, em loop e sem som (o `.mp4`/`.webm` é 5 a 20 vezes mais leve que um GIF do mesmo clipe; GIF: até uns 5 MB, 5 a 8 segundos, largura até 720 px).
-  2. **Link do Instagram** (usado só se a pasta estiver vazia): cole o link de um post público. O site mostra a capa e, ao tocar no play, o Instagram abre em outra aba — a incorporação não toca dentro do site e exibe a barra do post (curtidas, comentário). Vazio (`''`) esconde.
-
-  Com arquivo próprio, o link do Instagram vira o botão "Ver vídeo completo".
+- **Perfil de churrasco no Instagram** → `src/config/business.ts` (`instagram`). A galeria e o rodapé apontam ao mesmo perfil, sem conteúdo incorporado.
 - **Galeria de fotos** → `src/data/gallery.ts` (fotos em `src/assets/gallery/`). São as 5 fotos do último evento; trocar um arquivo pelo mesmo nome já atualiza o site
 - **Fotos** → `src/data/images.ts`
 - **Menu do topo** → `src/data/nav.ts`
