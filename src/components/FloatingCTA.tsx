@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
+import { Instagram } from 'lucide-react';
+import { businessConfig } from '../config/business';
 import { buildWhatsAppUrl, DEFAULT_MESSAGE } from '../utils/whatsapp';
 import { goToQuote } from '../utils/scroll';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 /**
  * Atalho fixo para pedir orçamento.
- * - Celular: barra baixa com "Pedir orçamento" + ícone do WhatsApp.
- * - Computador: só o botão redondo do WhatsApp, no canto.
+ * - Celular: "Pedir orçamento" com atalhos para Instagram e WhatsApp.
+ * - Computador: Instagram e WhatsApp no canto.
  * Some enquanto o formulário está na tela, para não cobrir os campos.
  */
 export const FloatingCTA = () => {
@@ -41,12 +43,25 @@ export const FloatingCTA = () => {
         Pedir orçamento
       </a>
 
+      {businessConfig.instagram && (
+        <a
+          href={businessConfig.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Siga @marianochurrasco no Instagram"
+          title="Siga @marianochurrasco no Instagram"
+          className="pointer-events-auto flex h-12 w-12 shrink-0 items-center justify-center self-center rounded-full bg-gradient-to-br from-[#6335a8] via-[#ab185f] to-[#b83e24] text-white shadow-lg shadow-black/30 transition-shadow hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dourado"
+        >
+          <Instagram className="h-6 w-6" aria-hidden="true" />
+        </a>
+      )}
+
       <a
         href={buildWhatsAppUrl(DEFAULT_MESSAGE)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Falar no WhatsApp"
-        className="pointer-events-auto flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-zap font-semibold text-white shadow-lg shadow-black/30 transition-colors hover:bg-zap-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dourado motion-safe:animate-ring sm:h-auto sm:w-auto sm:px-4 sm:py-3"
+        className="pointer-events-auto flex h-12 w-12 shrink-0 items-center justify-center gap-2 rounded-full bg-zap font-semibold text-white shadow-lg shadow-black/30 transition-colors hover:bg-zap-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dourado motion-safe:animate-ring sm:h-auto sm:w-auto sm:px-4 sm:py-3"
       >
         <WhatsAppIcon className="h-6 w-6" />
         <span className="hidden sm:inline">Fale conosco</span>
