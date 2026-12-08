@@ -260,10 +260,10 @@
 
     .ombrelle-shot-glint {
       display: block;
-      background: linear-gradient(110deg, transparent 35%, rgb(255 176 98 / .24) 50%, transparent 65%);
+      background: linear-gradient(110deg, transparent 35%, rgb(255 176 98 / .34) 50%, transparent 65%);
       animation: omb-shot-glint auto linear both;
       animation-timeline: --ombrelle-shot;
-      animation-range: entry 10% entry 100%;
+      animation-range: entry 20% cover 55%;
     }
 
     /* Keyboard navigation must never leave the active photo behind a mask. */
@@ -302,12 +302,12 @@
 }
 
 @keyframes omb-photo-open {
-  from { clip-path: inset(0 45%); }
+  from { clip-path: inset(0 47%); }
   to { clip-path: inset(0); }
 }
 
 @keyframes omb-photo-settle {
-  from { transform: scale(1.20) translate3d(0, -4%, 0); }
+  from { transform: scale(1.25) translate3d(0, -6%, 0); }
   to { transform: scale(1); }
 }
 
@@ -387,4 +387,20 @@
 @keyframes omb-photo-swap {
   from { opacity: .74; }
   to { opacity: 1; }
+}
+
+/* Fallback for engines that cannot tie an animation to scroll progress.
+   Photos are visible even if JS is unavailable or reduced motion is enabled. */
+@media (prefers-reduced-motion: no-preference) {
+  .ombrelle-shot-entered:not(:focus-visible) .ombrelle-shot-matte {
+    animation: omb-fallback-reveal 560ms cubic-bezier(.22, .67, .35, 1) both;
+  }
+  .ombrelle-shot-entered:not(:focus-visible) .ombrelle-shot-photo {
+    animation: omb-photo-settle 610ms cubic-bezier(.22, .67, .35, 1) both;
+  }
+}
+
+@keyframes omb-fallback-reveal {
+  from { clip-path: inset(0 23%); }
+  to { clip-path: inset(0); }
 }
