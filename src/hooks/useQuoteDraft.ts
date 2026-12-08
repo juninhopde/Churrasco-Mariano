@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { menuCategories } from '../data/menu';
 import { emptyQuote, type MenuSelection, type QuoteData } from '../utils/quote';
 
 /**
@@ -17,8 +18,13 @@ const asBool = (v: unknown): boolean => v === true;
 const asMenu = (v: unknown): MenuSelection => {
   if (!v || typeof v !== 'object') return {};
   const out: MenuSelection = {};
-  for (const [key, value] of Object.entries(v as Record<string, unknown>)) {
-    if (Array.isArray(value)) out[key] = value.filter((x): x is string => typeof x === 'string');
+  // Rascunhos antigos não devem levar itens removidos do cardápio ao WhatsApp.
+  const draft = v as Record<string, unknown>;
+  for (const { id, items } of menuCategories) {
+    const value = draft[id];
+    if (!Array.isArray(value)) continue;
+    const valid = [...new Set(value.filter((x): x is string => typeof x === 'string' && items.includes(x)))];
+    if (valid.length) out[id] = valid;
   }
   return out;
 };
