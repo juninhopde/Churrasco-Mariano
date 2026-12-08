@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://juninhopde.github.io/Churrasco-Mariano/sitemap.xml
+Sitemap: https://marianochurrasco.com.br/sitemap.xml
