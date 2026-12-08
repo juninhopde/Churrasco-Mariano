@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Instagram } from 'lucide-react';
+import { businessConfig } from '../config/business';
 import { galleryImages } from '../data/gallery';
 import { Section } from '../components/Section';
 import { SectionTitle } from '../components/SectionTitle';
@@ -99,6 +101,19 @@ export const Gallery = () => {
           </button>
         ))}
       </div>
+
+      {businessConfig.instagram && (
+        <div className="mt-8 flex flex-col items-start gap-4 rounded-lg border border-carvao/10 bg-[#f8eee1] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+          <div>
+            <p className="font-display text-xl text-carvao">Acompanhe nossos churrascos</p>
+            <p className="mt-1 text-sm text-carvao/75">Veja os bastidores, os pratos e os próximos eventos.</p>
+          </div>
+          <CTAButton href={businessConfig.instagram} external variant="outline" className="w-full shrink-0 sm:w-auto">
+            <Instagram className="h-5 w-5" aria-hidden="true" />
+            Siga @marianochurrasco
+          </CTAButton>
+        </div>
+      )}
 
       <Lightbox images={galleryImages} index={openIndex} onClose={() => setOpenIndex(null)} onChange={setOpenIndex} />
     </Section>
