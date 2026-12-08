@@ -28,7 +28,7 @@ export const Gallery = () => {
   const showVideo = eventMedia !== null || hasInstagram;
 
   return (
-    <Section id="galeria" tone="branco">
+    <Section id="galeria" tone="branco" className="ombrelle-gallery">
       <SectionTitle
         title="Nossos churrascos"
         subtitle={showVideo ? 'Um evento de verdade e algumas fotos. Clique nas fotos para ampliar.' : 'Clique em qualquer foto para ampliar.'}
@@ -83,14 +83,19 @@ export const Gallery = () => {
             type="button"
             onClick={() => setOpenIndex(index)}
             aria-label={`Ampliar foto: ${image.photo.alt}`}
-            className={`group relative w-[78vw] shrink-0 snap-center overflow-hidden rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dourado sm:w-auto ${spanClasses[image.span]}`}
+            className={`ombrelle-shot group relative w-[78vw] shrink-0 snap-center overflow-hidden rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dourado sm:w-auto ${spanClasses[image.span]}`}
           >
-            <AppImage
-              photo={image.photo}
-              width={image.span === 'big' ? 900 : 500}
-              aspect="h-full min-h-[170px]"
-              className="transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transform-none"
-            />
+            <span className="ombrelle-shot-matte block h-full">
+              <span className="ombrelle-shot-photo block h-full">
+                <AppImage
+                  photo={image.photo}
+                  width={image.span === 'big' ? 900 : 500}
+                  aspect="h-full min-h-[170px]"
+                  className="transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transform-none"
+                />
+              </span>
+              <span aria-hidden="true" className="ombrelle-shot-glint pointer-events-none absolute inset-0" />
+            </span>
           </button>
         ))}
       </div>
