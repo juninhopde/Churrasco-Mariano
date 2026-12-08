@@ -19,7 +19,7 @@ const fundoSrcSet = [800, 1280, 1920].map((w) => `${url(photos.heroChurrasqueiro
 export const Hero = () => (
   <section
     id="inicio"
-    className="relative flex min-h-[85svh] items-center overflow-hidden bg-carvao"
+    className="ombrelle-hero relative flex min-h-[85svh] items-center overflow-hidden bg-carvao"
   >
     {/* Foto de fundo + camadas escuras: sem elas o texto branco não tem contraste */}
     <img
@@ -28,7 +28,7 @@ export const Hero = () => (
       sizes="100vw"
       alt=""
       aria-hidden="true"
-      className="absolute inset-0 h-full w-full object-cover motion-safe:animate-hero-zoom"
+      className="ombrelle-hero-photo absolute inset-0 h-full w-full object-cover motion-safe:animate-hero-zoom"
     />
     {/* Celular: sombra uniforme (o texto ocupa a largura toda). Desktop: sombra leve no geral e mais
         forte só do lado do texto, para a chama da direita ficar viva e alegre sem perder leitura. */}
@@ -41,6 +41,7 @@ export const Hero = () => (
       aria-hidden="true"
       className="absolute inset-0 bg-[radial-gradient(120%_85%_at_78%_12%,rgba(197,139,58,0.28)_0%,rgba(168,50,32,0.18)_38%,transparent_72%)] motion-safe:animate-fire-glow"
     />
+    <div aria-hidden="true" className="ombrelle-hero-light pointer-events-none absolute inset-0" />
     {/* Brilho de brasa na base, "respirando": liga o topo à faixa vermelha logo abaixo */}
     <div
       aria-hidden="true"
