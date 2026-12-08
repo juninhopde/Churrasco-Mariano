@@ -14,7 +14,11 @@ const frame = 'mx-auto block h-auto max-h-[75svh] w-auto max-w-full rounded-lg s
  */
 export const EventMedia = ({ media, alt }: EventMediaProps) => {
   if (media.kind === 'image') {
-    return <img src={media.src} alt={alt} loading="lazy" decoding="async" className={frame} />;
+    return (
+      <div className="ombrelle-editorial mx-auto w-fit max-w-full rounded-lg">
+        <img src={media.src} alt={alt} loading="lazy" decoding="async" className={`${frame} ombrelle-editorial-photo`} />
+      </div>
+    );
   }
 
   // Quem pediu menos movimento no sistema recebe o vídeo parado, com controles.

@@ -66,9 +66,10 @@ export const Lightbox = ({ images, index, onClose, onChange }: LightboxProps) =>
 
       <figure className="max-h-[80vh] w-full max-w-3xl">
         <img
+          key={image.id}
           src={url(image.photo, 1400)}
           alt={image.photo.alt}
-          className="max-h-[75vh] w-full object-contain"
+          className="ombrelle-photo-swap max-h-[75vh] w-full object-contain"
         />
         <figcaption className="mt-3 text-center text-sm text-creme/70">
           {image.photo.alt} — {index + 1}/{images.length}

@@ -24,7 +24,9 @@ const ServiceCard = ({ option, selected, onChoose }: ServiceCardProps) => (
     }`}
   >
     <div className="relative">
-      <AppImage photo={option.photo} aspect="aspect-[4/3]" width={720} />
+      <div className="ombrelle-editorial omb-service-photo">
+        <AppImage photo={option.photo} aspect="aspect-[4/3]" width={720} className="ombrelle-editorial-photo block" />
+      </div>
       <span className="absolute left-3 top-3 rounded-full bg-carvao/80 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-dourado">
         {option.tagline}
       </span>

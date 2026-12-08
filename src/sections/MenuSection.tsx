@@ -34,12 +34,13 @@ export const MenuSection = ({ quote }: MenuSectionProps) => {
       {current && (
         <div className="grid overflow-hidden rounded-lg border border-creme/15 bg-carvao lg:grid-cols-[1fr_1.35fr]">
           {/* A foto preenche a coluna sem mandar na altura do card (foto em retrato esticava tudo). */}
-          <div className="relative aspect-[16/9] lg:aspect-auto lg:min-h-[360px]">
+          <div className="ombrelle-editorial omb-menu-photo relative aspect-[16/9] lg:aspect-auto lg:min-h-[360px]">
             <AppImage
+              key={current.id}
               photo={current.photo}
               aspect=""
               width={700}
-              className="absolute inset-0 h-full w-full"
+              className="ombrelle-editorial-photo ombrelle-photo-swap absolute inset-0 h-full w-full"
             />
           </div>
 

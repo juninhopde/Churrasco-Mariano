@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Instagram } from 'lucide-react';
+import { businessConfig } from '../config/business';
 import { galleryImages } from '../data/gallery';
 import { Section } from '../components/Section';
 import { SectionTitle } from '../components/SectionTitle';
@@ -28,7 +30,7 @@ export const Gallery = () => {
   const showVideo = eventMedia !== null || hasInstagram;
 
   return (
-    <Section id="galeria" tone="branco">
+    <Section id="galeria" tone="branco" className="ombrelle-gallery">
       <SectionTitle
         title="Nossos churrascos"
         subtitle={showVideo ? 'Um evento de verdade e algumas fotos. Clique nas fotos para ampliar.' : 'Clique em qualquer foto para ampliar.'}
@@ -83,17 +85,35 @@ export const Gallery = () => {
             type="button"
             onClick={() => setOpenIndex(index)}
             aria-label={`Ampliar foto: ${image.photo.alt}`}
-            className={`group relative w-[78vw] shrink-0 snap-center overflow-hidden rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dourado sm:w-auto ${spanClasses[image.span]}`}
+            className={`ombrelle-shot group relative w-[78vw] shrink-0 snap-center overflow-hidden rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dourado sm:w-auto ${spanClasses[image.span]}`}
           >
-            <AppImage
-              photo={image.photo}
-              width={image.span === 'big' ? 900 : 500}
-              aspect="h-full min-h-[170px]"
-              className="transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transform-none"
-            />
+            <span className="ombrelle-shot-matte block h-full">
+              <span className="ombrelle-shot-photo block h-full">
+                <AppImage
+                  photo={image.photo}
+                  width={image.span === 'big' ? 900 : 500}
+                  aspect="h-full min-h-[170px]"
+                  className="transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transform-none"
+                />
+              </span>
+              <span aria-hidden="true" className="ombrelle-shot-glint pointer-events-none absolute inset-0" />
+            </span>
           </button>
         ))}
       </div>
+
+      {businessConfig.instagram && (
+        <div className="mt-8 flex flex-col items-start gap-4 rounded-lg border border-carvao/10 bg-[#f8eee1] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+          <div>
+            <p className="font-display text-xl text-carvao">Acompanhe nossos churrascos</p>
+            <p className="mt-1 text-sm text-carvao/75">Veja os bastidores, os pratos e os próximos eventos.</p>
+          </div>
+          <CTAButton href={businessConfig.instagram} external variant="outline" className="w-full shrink-0 sm:w-auto">
+            <Instagram className="h-5 w-5" aria-hidden="true" />
+            Siga @marianochurrasco
+          </CTAButton>
+        </div>
+      )}
 
       <Lightbox images={galleryImages} index={openIndex} onClose={() => setOpenIndex(null)} onChange={setOpenIndex} />
     </Section>
