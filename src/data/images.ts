@@ -13,6 +13,7 @@
  * necessário em cada lugar — nada de baixar 3000px para exibir 400px.
  */
 
+import picanhaMenu from '../assets/menu/picanha-na-brasa.webp';
 import marianoAvatar from '../assets/hero/mariano-avatar.jpg';
 import eventoBuffetImg from '../assets/gallery/evento-01-buffet.jpg';
 import eventoLinguicaFacaImg from '../assets/gallery/evento-02-linguica-faca.jpg';
@@ -98,9 +99,11 @@ export const photos = {
   },
 
   picanhaNaBrasa: {
-    id: 'photo-1594041680534-e8c8cdebd659',
-    alt: 'Picanha assando na grelha com brasa alta',
-    credit: 'Loija Nguyen / Unsplash',
+    id: '',
+    alt: 'Picanha com capa de gordura assando na grelha sobre carvão e chamas',
+    credit: 'Imagem ilustrativa',
+    localSrc: picanhaMenu,
+    position: '50% 56%',
   },
   churrasqueiroServindo: {
     id: '',

@@ -16,7 +16,7 @@ export const menuCategories: MenuCategory[] = [
     title: 'Carnes bovinas',
     note: 'Cortes temperados no dia do evento.',
     items: ['Contra filé', 'Espeto bovino', 'Ancho', 'Fraldinha', 'Alcatra'],
-    photo: photos.carneNaGrelha,
+    photo: photos.picanhaNaBrasa,
   },
   {
     id: 'suinas',

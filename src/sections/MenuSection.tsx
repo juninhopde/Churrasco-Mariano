@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { menuCategories } from '../data/menu';
 import { Section } from '../components/Section';
 import { SectionTitle } from '../components/SectionTitle';
@@ -11,6 +11,8 @@ import { goToQuote } from '../utils/scroll';
 interface MenuSectionProps {
   quote: QuoteDraft;
 }
+
+const emberPositions = [12, 25, 34, 46, 54, 64, 73, 84, 93];
 
 export const MenuSection = ({ quote }: MenuSectionProps) => {
   const [active, setActive] = useState(menuCategories[0]?.id ?? '');
@@ -42,6 +44,23 @@ export const MenuSection = ({ quote }: MenuSectionProps) => {
               width={700}
               className="ombrelle-editorial-photo ombrelle-photo-swap absolute inset-0 h-full w-full"
             />
+            {current.id === 'bovinas' && (
+              <>
+                <div aria-hidden="true" className="menu-grill-fire pointer-events-none absolute inset-0 overflow-hidden">
+                  {emberPositions.map((x, i) => (
+                    <span key={x} style={{
+                      '--x': `${x}%`,
+                      '--spark-delay': `${-i * 0.43}s`,
+                      '--spark-duration': `${3.2 + (i % 4) * 0.64}s`,
+                      '--spark-drift': `${i % 2 === 0 ? -24 : 27}px`,
+                    } as CSSProperties} />
+                  ))}
+                </div>
+                <span className="absolute bottom-3 right-3 rounded bg-black/75 px-2 py-1 text-xs text-white">
+                  Imagem ilustrativa
+                </span>
+              </>
+            )}
           </div>
 
           <div className="flex flex-col p-6 sm:p-8">
