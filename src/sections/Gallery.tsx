@@ -5,6 +5,7 @@ import { galleryImages } from '../data/gallery';
 import { Section } from '../components/Section';
 import { SectionTitle } from '../components/SectionTitle';
 import { AppImage } from '../components/AppImage';
+import { EventCarousel } from '../components/EventCarousel';
 import { Lightbox } from '../components/Lightbox';
 import { CTAButton } from '../components/CTAButton';
 import { goToQuote } from '../utils/scroll';
@@ -74,6 +75,8 @@ export const Gallery = () => {
           </button>
         ))}
       </div>
+
+      <EventCarousel />
 
       <div className="mt-8 flex flex-col gap-5 rounded-lg border border-dourado/30 bg-carvao px-5 py-6 text-creme sm:px-7 lg:flex-row lg:items-center lg:justify-between">
         <div>
