@@ -101,6 +101,7 @@ export const Footer = () => (
         © {new Date().getFullYear()} {businessConfig.name}. Todos os direitos reservados.
         {businessConfig.cnpj && ` · CNPJ ${businessConfig.cnpj}`}
       </p>
+      <p className="mt-4 text-xs text-creme/55">Criado por <a href="https://www.instagram.com/mariano.desenvolvedor/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 transition-colors hover:text-dourado">@mariano.desenvolvedor</a></p>
     </div>
   </footer>
 );
