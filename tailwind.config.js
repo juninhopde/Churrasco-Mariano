@@ -15,7 +15,7 @@ export default {
         'zap-dark': '#17853F',
       },
       fontFamily: {
-        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        display: ['"Barlow Condensed"', 'Impact', 'sans-serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       // Valores fora da escala padrão do Tailwind (0,5,10,15…). Sem isto, classes como

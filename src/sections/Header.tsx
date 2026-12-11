@@ -13,7 +13,7 @@ export const Header = () => {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+        className={`site-header fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
           scrolled ? 'bg-carvao/95 py-2 shadow-lg shadow-black/25 backdrop-blur' : 'bg-gradient-to-b from-black/70 to-transparent py-4'
         }`}
       >
