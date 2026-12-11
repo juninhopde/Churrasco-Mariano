@@ -12,15 +12,17 @@ const read = (f) => readFileSync(resolve(dir, f), 'utf8');
 
 const js = read('bundle.js');
 const css = read('bundle.css');
-const svg = read('favicon.svg');
+const favicon = readFileSync(resolve(dir, 'favicon.png'));
+const appleIcon = readFileSync(resolve(dir, 'apple-touch-icon.png'));
 let html = read('index.html');
 
 if (js.toLowerCase().includes('</script')) {
   throw new Error('O bundle contém </script> — não é seguro embutir inline.');
 }
 
-// favicon como data URI
-html = html.replace('./favicon.svg', `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`);
+// Ícones incorporados apenas na versão offline, não no site público.
+html = html.replace('./favicon.png', `data:image/png;base64,${favicon.toString('base64')}`);
+html = html.replace('./apple-touch-icon.png', `data:image/png;base64,${appleIcon.toString('base64')}`);
 
 // CSS no lugar do <link>
 html = html.replace(/<link rel="stylesheet"[^>]*href="\.\/bundle\.css"[^>]*>/, () => `<style>\n${css}\n</style>`);

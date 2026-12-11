@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#111111" />
 
-    <!-- ===== SEO — EDITAR conforme o nome definitivo e a URL final ===== -->
-    <title>Churrasqueiro e Buffet em Bragança Paulista | Mariano</title>
+    <!-- SEO e identidade da marca -->
+    <title>Mariano Churrasco | Churrasqueiro em Bragança Paulista</title>
     <meta
       name="description"
-      content="Churrasqueiro e buffet de churrasco a domicílio em Bragança Paulista, Atibaia e Pedra Bela. Peça um orçamento pelo WhatsApp para o seu evento."
+      content="Churrasqueiro profissional e buffet de churrasco a domicílio em Bragança Paulista, Atibaia e Pedra Bela. Solicite um orçamento pelo WhatsApp."
     />
     <link rel="canonical" href="https://marianochurrasco.com.br/" />
     <meta name="robots" content="index, follow" />
@@ -17,25 +17,31 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:title" content="Buffet de Churrasco em Domicílio | Mariano Churrasco" />
+    <meta property="og:site_name" content="Mariano Churrasco" />
+    <meta property="og:title" content="Mariano Churrasco | Churrasqueiro em Bragança Paulista" />
     <meta
       property="og:description"
-      content="Churrasco artesanal em domicílio e empresas. Levamos carne, estrutura e equipe. Orçamento pelo WhatsApp."
+      content="Churrasqueiro profissional e buffet de churrasco a domicílio em Bragança Paulista, Atibaia e Pedra Bela. Solicite um orçamento pelo WhatsApp."
     />
     <meta property="og:url" content="https://marianochurrasco.com.br/" />
-    <!-- EDITAR: gere uma imagem 1200x630 e salve em public/og.jpg -->
-    <meta property="og:image" content="./og.jpg" />
+    <meta property="og:image" content="https://marianochurrasco.com.br/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="490" />
+    <meta property="og:image:height" content="330" />
+    <meta property="og:image:alt" content="Equipe servindo o buffet de churrasco Mariano em cubas aquecidas" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Buffet de Churrasco em Domicílio | Mariano Churrasco" />
+    <meta name="twitter:title" content="Mariano Churrasco | Churrasqueiro em Bragança Paulista" />
     <meta
       name="twitter:description"
-      content="Churrasco artesanal em domicílio e empresas. Orçamento pelo WhatsApp."
+      content="Churrasqueiro profissional e buffet de churrasco a domicílio em Bragança Paulista, Atibaia e Pedra Bela. Solicite um orçamento pelo WhatsApp."
     />
-    <meta name="twitter:image" content="./og.jpg" />
+    <meta name="twitter:image" content="https://marianochurrasco.com.br/og.jpg" />
+    <meta name="twitter:image:alt" content="Buffet de churrasco Mariano em evento" />
 
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="180x180" href="./favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 
     <!-- Fontes -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,36 +59,61 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "FoodEstablishment",
-        "additionalType": "https://schema.org/LocalBusiness",
-        "name": "Mariano Churrasco a Domicílio",
-        "description": "Buffet de churrasco em domicílio, eventos e empresas.",
-        "servesCuisine": "Churrasco",
-        "telephone": "+5511973829765",
-        "url": "https://marianochurrasco.com.br/",
-        "areaServed": ["Bragança Paulista, SP", "Atibaia, SP", "Pedra Bela, SP"],
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Bragança Paulista",
-          "addressRegion": "SP",
-          "addressCountry": "BR"
-        },
-        "makesOffer": [
+        "@graph": [
           {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Buffet de churrasco em domicílio",
-              "serviceType": "Buffet de churrasco"
+            "@type": "WebSite",
+            "@id": "https://marianochurrasco.com.br/#website",
+            "url": "https://marianochurrasco.com.br/",
+            "name": "Mariano Churrasco",
+            "alternateName": "Mariano Churrasco a Domicílio",
+            "inLanguage": "pt-BR",
+            "publisher": {
+              "@id": "https://marianochurrasco.com.br/#negocio"
             }
           },
           {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Churrasco para eventos corporativos",
-              "serviceType": "Buffet corporativo"
-            }
+            "@type": "FoodEstablishment",
+            "additionalType": "https://schema.org/LocalBusiness",
+            "name": "Mariano Churrasco a Domicílio",
+            "description": "Buffet de churrasco em domicílio, eventos e empresas.",
+            "servesCuisine": "Churrasco",
+            "telephone": "+5511973829765",
+            "url": "https://marianochurrasco.com.br/",
+            "areaServed": [
+              "Bragança Paulista, SP",
+              "Atibaia, SP",
+              "Pedra Bela, SP"
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Bragança Paulista",
+              "addressRegion": "SP",
+              "addressCountry": "BR"
+            },
+            "makesOffer": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Buffet de churrasco em domicílio",
+                  "serviceType": "Buffet de churrasco"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Churrasco para eventos corporativos",
+                  "serviceType": "Buffet corporativo"
+                }
+              }
+            ],
+            "@id": "https://marianochurrasco.com.br/#negocio",
+            "alternateName": "Mariano Churrasco",
+            "image": "https://marianochurrasco.com.br/og.jpg",
+            "sameAs": [
+              "https://www.instagram.com/marianochurrasco/"
+            ]
           }
         ]
       }
